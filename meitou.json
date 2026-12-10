@@ -1,0 +1,8 @@
+{
+  "id": "MiningLimits",
+  "apiVersion": 3,
+  "version": "2.3.0",
+  "gameVersion": ">=0.23.1",
+  "assemblies": ["MiningLimits.dll"],
+  "entry": "MiningLimits.MiningLimitsMod"
+}

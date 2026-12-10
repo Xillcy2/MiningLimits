@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks of Mining Limits against the real game DLLs: every patch applies, the panel line, the settings page, and scenarios on a real simulation
+       world. Built against the game in GameDir (../Directory.Build.props: Meitou 0.23.1) and run with copies of its DLLs beside it (its GameDir metadata
+       says which). Build and run with the .NET 11 SDK: dotnet run -c Release [hooks|sim|all] -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MiningLimits.csproj" />
+  </ItemGroup>
+  <!-- Copies of the game DLLs beside the check, so it runs without the game. -->
+  <ItemGroup>
+    <Reference Include="MeitouClient" HintPath="$(GameDir)\MeitouClient.dll" Private="true" />
+    <Reference Include="Meitou.Simulation" HintPath="$(GameDir)\Meitou.Simulation.dll" Private="true" />
+    <Reference Include="Meitou.Data" HintPath="$(GameDir)\Meitou.Data.dll" Private="true" />
+    <Reference Include="Meitou.Core" HintPath="$(GameDir)\Meitou.Core.dll" Private="true" />
+    <Reference Include="0Harmony" HintPath="$(GameDir)\0Harmony.dll" Private="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute"><_Parameter1>GameDir</_Parameter1><_Parameter2>$(GameDir)</_Parameter2></AssemblyAttribute>
+  </ItemGroup>
+</Project>
