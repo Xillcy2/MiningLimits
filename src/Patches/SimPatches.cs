@@ -57,16 +57,17 @@ static class ProducePatch
 /// </summary>
 static class JobPatch
 {
-    /// <summary>Private <c>ProductionSystem.Blocked(World world, int slot, CharacterCold cold, PermaJob job, Vector3 at)</c>: true, the job is skipped.</summary>
+    /// <summary>Private <c>JobStuck? ProductionSystem.Blocked(World world, int slot, CharacterCold cold, PermaJob job, Vector3 at)</c>: null, the job can
+    /// run; a value (its kind None: no cause to show), the job is skipped. (It returned a bool before the newest Meitou.)</summary>
     internal static MethodInfo? Target =>
         AccessTools.Method(typeof(ProductionSystem), "Blocked", [typeof(World), typeof(int), typeof(CharacterCold), typeof(PermaJob), typeof(Vector3)]);
 
     internal static void Install(Harmony h) => h.Patch(Target, postfix: new HarmonyMethod(typeof(JobPatch), nameof(Postfix)));
 
-    static void Postfix(World world, PermaJob job, ref bool __result)
+    static void Postfix(World world, PermaJob job, ref JobStuck? __result)
     {
-        if (__result || job.Type != TaskType.OperateMachinery || job.Site is not { } site || Deposits.Current is not { } deps) return;
-        try { if (deps.IsClosed(world, site)) __result = true; }
+        if (__result is not null || job.Type != TaskType.OperateMachinery || job.Site is not { } site || Deposits.Current is not { } deps) return;
+        try { if (deps.IsClosed(world, site)) __result = default(JobStuck); }   // skipped, with no cause shown (as a job with nothing to do)
         catch (Exception e) { MiningLimitsMod.Fault("jobs", e); }
     }
 }

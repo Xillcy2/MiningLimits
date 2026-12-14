@@ -14,7 +14,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>MiningLimits</AssemblyName>
     <RootNamespace>MiningLimits</RootNamespace>
-    <Version>2.3.0</Version>
+    <Version>2.3.1</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <!-- The tests, the check program, the notes and the tools are not part of the mod. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);MiningLimits.Tests/**;MiningLimitsCheck/**;docs/**;tools/**</DefaultItemExcludes>

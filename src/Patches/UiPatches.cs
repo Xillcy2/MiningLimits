@@ -57,7 +57,7 @@ static class Ui
         LabelsPlayer = labels?.GetFields(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly).FirstOrDefault(f => f.FieldType == Interface);
         Project = AccessTools.Method(Interface, "Project", [typeof(Vector3)]);
         Ray = AccessTools.Method(Interface, "Ray", [typeof(Vector2)]);
-        Hidden = AccessTools.Method(Interface, "Hidden", [typeof((Vector3, Vector3)), typeof(float)]);   // internal: behind a building
+        Hidden = AccessTools.Method(Interface, "Hidden", [typeof((Vector3, Vector3)), typeof(float), typeof(bool)]);   // internal: behind a building (its bool drawn = false)
         Painter = AccessTools.Field(Interface, "UiPainter");                  // internal
         Height = AccessTools.Field(Interface, "Height");
         StandardPixels = AccessTools.Property(Interface, "StandardPixels") is { PropertyType: var pixels } sp && pixels == typeof(float) ? sp : null;   // internal
@@ -191,7 +191,7 @@ static class LabelsPatch
                 if (Ui.Ray?.Invoke(ui, [at]) is ValueTuple<Vector3, Vector3> ray)
                 {
                     distance = Vector3.Distance(ray.Item1, top);
-                    if (Ui.Hidden?.Invoke(ui, [ray, distance]) is true) continue;
+                    if (Ui.Hidden?.Invoke(ui, [ray, distance, false]) is true) continue;
                 }
                 near.Add((text, tint, at, distance));
             }
