@@ -14,7 +14,8 @@ namespace MiningLimits.Patches;
 /// </summary>
 static class ProducePatch
 {
-    internal static MethodInfo? Target => AccessTools.Method(typeof(ProductionSystem), "ProduceStep", [typeof(World), typeof(Machine), typeof(float), typeof(float)]);
+    internal static MethodInfo? Target => AccessTools.Method(typeof(ProductionSystem), "ProduceStep",
+        [typeof(World), typeof(Machine), typeof(float), typeof(float), typeof(int?)]);   // the last one (0.53.0): the worker's faction, for the economy
 
     internal static void Install(Harmony h) =>
         h.Patch(Target, prefix: new HarmonyMethod(typeof(ProducePatch), nameof(Prefix)), postfix: new HarmonyMethod(typeof(ProducePatch), nameof(Postfix)));

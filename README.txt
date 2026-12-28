@@ -1,5 +1,5 @@
-Mining Limits 2.3.1 for Meitou (the open-source Kenshi engine). Code mod, API version 9. Needs the newest Meitou: built and tested on
-Meitou 0.28.2.
+Mining Limits 2.3.2 for Meitou (the open-source Kenshi engine). Code mod, API version 11. Needs the newest Meitou: built and tested on
+Meitou 0.53.0.
 
 Ore rocks run dry and refill over game days, so mining pushes you to new fields instead of one rock paying for everything.
 
@@ -42,6 +42,8 @@ Copy this MiningLimits folder into Kenshi\mods (replace the folder of an older v
 your mod list (or tick it in the launcher). The folder holds MiningLimits.dll, meitou.json, MiningLimits.mod and this README.
 
 HISTORY
+- 2.3.2: for the newest Meitou (built and tested on 0.53.0). The mod works again: 0.53.0 changed how a mine produces ore, so the
+  whole mod had switched itself off.
 - 2.3.1: for the newest Meitou (built and tested on 0.28.2). Job miners skip mined-out rocks again: the game's check of whether
   a job can run now says why a job is stuck, and the mod had stopped hooking it. The Alt labels hide behind buildings again.
 - 2.3.0: one build for the newest Meitou (needs 0.23.1 or newer). Works on Meitou 0.23.1: 0.23 changed the game's check of whether a job can run,
